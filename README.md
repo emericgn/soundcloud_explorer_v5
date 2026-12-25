@@ -168,3 +168,8 @@ Vercel references:
 - [Function duration](https://vercel.com/docs/functions/configuring-functions/duration)
 - [Function payload limits](https://vercel.com/docs/functions/limitations)
 - [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
+
+## Dependencies
+
+This repository uses [Dependabot](.github/dependabot.yml) for weekly `npm` dependency updates (with minor and patch updates grouped) and automated security alerts.
+
