@@ -5,24 +5,24 @@ Date: 2026-06-14
 
 ## Context
 
-The app analyzes public SoundCloud profiles and renders a graph-first discovery experience on Vercel with publicly accessible GitHub code. Full local cache data can contain tens of thousands of second-degree artists and personal taste history, which is too large for direct browser rendering and inappropriate as default public repository data.
+- App analyzes public SoundCloud profiles; graph-first discovery UI on Vercel; code is public on GitHub.
+- Full local cache: tens of thousands of second-degree artists, >100k edges, personal taste history → too large for browser rendering, must not be public repo data.
 
 ## Decision
 
-Use a TypeScript Next.js App Router application deployed on Vercel. The app uses a route handler for live SoundCloud analysis, pure TypeScript graph/ranking logic, a client-only canvas graph, and a small fictional demo fixture. Full local caches and generated HTML/text outputs stay ignored.
-
-The seed set is the deduplicated union of artists from target liked tracks/playlists and target followings. Each seed stores `seedSource: "liked" | "followed" | "both"`.
+- TypeScript Next.js App Router on Vercel (Node.js runtime).
+- Route handler for live SoundCloud analysis; pure TS graph/ranking logic; client-only canvas graph; small fictional demo fixture.
+- Full local caches and generated HTML/text outputs stay gitignored.
+- Seed set = deduplicated union of artists from target liked tracks/playlists + target followings. Each seed has `seedSource: "liked" | "followed" | "both"`.
 
 ## Consequences
 
-- The app can be deployed directly to Vercel with the Node.js runtime used by Next.js.
-- The UI can render a responsive graph-first experience on desktop and mobile.
-- The analysis response must remain bounded because Vercel Functions and browsers cannot handle the full local graph as a single payload.
-- SoundCloud access remains dependent on unofficial public web/API behavior, so route handlers need clear partial-failure warnings.
-- Public repository data is intentionally limited to a small demo fixture.
+- Analysis response must stay bounded (Vercel Functions + browser limits).
+- SoundCloud access relies on unofficial public web/API → route handlers must return clear partial-failure warnings.
+- Public repo data limited to the small demo fixture.
 
-## Alternatives
+## Alternatives (rejected/deferred)
 
-- Commit the full cache for cache-first behavior: rejected because it exposes personal data and is too large for browser rendering.
-- Add a database cache in v1: deferred to avoid storage setup and operational complexity before live capped analysis is validated.
-- Render the entire second-degree graph: rejected because full local cache data can contain tens of thousands of nodes and over one hundred thousand edges.
+- Commit full cache for cache-first behavior: rejected (personal data, too large).
+- Database cache in v1: deferred until live capped analysis is validated.
+- Render entire second-degree graph: rejected (node/edge count).
